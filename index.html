@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moje testovací stránka s Meta Pixelem</title>
+  <!-- Meta Pixel Base Code -->
+  <script>
+    // ZÁKLAD PIXELU – načteme až po souhlasu (viz níže)
+    function loadMetaPixel() {
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1260443842236283');
+      fbq('track', 'PageView');
+    }
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/>
+  </noscript>
+  <style>
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:760px;margin:40px auto;padding:0 16px;line-height:1.5}
+    .banner{padding:12px 16px;border:1px solid #ddd;border-radius:12px;margin-bottom:24px}
+    button{padding:10px 16px;border-radius:10px;border:1px solid #ddd;cursor:pointer}
+  </style>
+</head>
+<body>
+
+  <!-- Jednoduchý "cookie" souhlas -->
+  <div id="consent" class="banner">
+    <strong>Souhlas s měřením:</strong> používáme Meta Pixel pro měření návštěvnosti.
+    <div style="margin-top:10px;">
+      <button id="accept">Souhlasím</button>
+      <button id="reject">Nesouhlasím</button>
+    </div>
+  </div>
+
+  <h1>Test Meta Pixel</h1>
+  <p>Toto je testovací stránka. Po souhlasu se načte Meta Pixel a odešle <code>PageView</code>.</p>
+
+  <button id="leadBtn">Odešli událost "Lead"</button>
+
+  <script>
+    // Uložení volby + podmíněné načtení pixelu
+    (function(){
+      const consentBox = document.getElementById('consent');
+      const accepted = localStorage.getItem('consent_meta_pixel') === 'yes';
+      if (accepted) { loadMetaPixel(); consentBox.style.display = 'none'; }
+
+      document.getElementById('accept').onclick = function(){
+        localStorage.setItem('consent_meta_pixel','yes');
+        loadMetaPixel();
+        consentBox.style.display = 'none';
+      };
+      document.getElementById('reject').onclick = function(){
+        localStorage.setItem('consent_meta_pixel','no');
+        consentBox.style.display = 'none';
+      };
+    })();
+
+    // Ukázková vlastní událost (např. klik na tlačítko)
+    document.getElementById('leadBtn').onclick = function(){
+      if (window.fbq) fbq('track', 'Lead', {value: 0, currency: 'CZK'});
+      alert('Událost Lead odeslána (pokud je Pixel načten).');
+    };
+  </script>
+</body>
+</html>
